@@ -38,10 +38,35 @@ These numbers measure product detection, not the accuracy of a complete bill.
 - One camera cannot identify products that are completely hidden.
 - Similar packaging, sudden light changes and moving products around can cause mistakes.
 
+## Files
+
+| File | What it does |
+|---|---|
+| `app.py` | Main application and interface |
+| `motion.py` | Motion detection |
+| `detector.py` | Product detection and tracking |
+| `cart.py` | Matching products, covered products and the bill |
+| `config.py` | All settings in one place |
+| `record.py`, `check_labels.py` | Take product photos, label them and correct the labels |
+| `rotate_photos.py`, `make_multi.py` | Make extra training photos |
+| `train.py`, `scores.py` | Train the model and calculate its scores |
+
+## Running it
+
+Made for Windows with a USB webcam and Python 3.12.
+
+```bash
+pip install -r requirements.txt
+python app.py              # webcam
+python app.py video.mp4    # recorded video
+```
+
+The code needs two files that are **not in this repository**: `prices.csv` (product names and prices) and the trained model `models/best.pt`. The training photos are not included either. To train on your own products, create `prices.csv`, then run `record.py`, `rotate_photos.py`, `make_multi.py` and `train.py` in that order.
+
 ## Built with
 
 Python 3.12, Ultralytics YOLO, PyTorch, ByteTrack, OpenCV, NumPy, Tkinter, Pillow
 
 ## Team
 
-Built by a team of four. The source code is not in this repository yet.
+Built by a team of four.
